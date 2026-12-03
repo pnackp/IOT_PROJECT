@@ -26,6 +26,22 @@ void MqttServiceReconnect(){
   } 
 }
 
-void MqttPublish() {
-  //client.publish();
+void MqttPublish(int people_count, int mq2, int flame_value) {
+
+  if (!client.connected()) {
+    MqttServiceReconnect();
+  }
+
+  JsonDocument doc;
+  doc["people_count"] = people_count;
+  doc["mq2"] = mq2;
+  doc["flame_value"] = flame_value;
+
+  char payload[128];
+  serializeJson(doc, payload);
+
+  // ส่งข้อมูลไปยัง Broker
+  if (client.connected()) {
+    client.publish(mqtt_topic, payload);
+  }
 }

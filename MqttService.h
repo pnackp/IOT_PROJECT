@@ -9,6 +9,6 @@
 void MqttServiceInit();
 bool isMqttConnected();
 void MqttServiceReconnect();
-void MqttPublish();
+void MqttPublish(int people_count, int mq2, int flame_value);
 
 #endif

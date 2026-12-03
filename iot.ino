@@ -21,6 +21,10 @@ void loop() {
   WifiServiceReconnect();
   MqttServiceReconnect();
 
+  if (isWifiConnected()){
+    MqttPublish(getPeopleCount() , GetMq2Value() , GetFlameValue());
+  }
+
   delay(500);
   return;
 }
